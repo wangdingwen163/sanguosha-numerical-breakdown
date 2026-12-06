@@ -4,7 +4,7 @@
 
 运行：python scripts/make_charts_p0.py
 输入：data/balance_scenarios.json
-输出：charts/fig6_平衡方案对照图.png
+输出：charts/fig6_balance_matrix.png
 
 三个子图：
  (a) 方案A：减杀 vs 加闪 —— 柱=起手无闪率(%)，折线=对局时长变化%
@@ -153,7 +153,7 @@ def main():
                  fontsize=11.2, loc="left", pad=10)
 
     fig.tight_layout(rect=[0, 0, 1, 0.97])
-    p = os.path.join(CHARTS, "fig6_平衡方案对照图.png")
+    p = os.path.join(CHARTS, "fig6_balance_matrix.png")
     fig.savefig(p, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print("[已生成] %s" % os.path.normpath(p))

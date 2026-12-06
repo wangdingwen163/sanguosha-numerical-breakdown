@@ -28,6 +28,24 @@
 | **B** | 【借刀杀人】门槛放宽 | 单卡 EV −0.773 → −0.583 | **仍为负，且影响面仅 1.06% → 不值得改** |
 | **C** | 每回合【杀】上限 1 → 2 | 溢出率 33.85% → **6.25%**，输出 +41.7% | **崩在防御供给**：对局从 14.9 轮压到 7.1 轮（−52%），雪球效应 +84.7% |
 
+
+### 六张图看完全部结论
+
+<table>
+<tr>
+<td width="50%"><img src="charts/fig1_deck_structure.png" alt="图1 牌堆结构树状图"><br><sub><b>图 1</b>　160 张牌怎么切成基本牌 / 锦囊 / 装备 · 由 <code>scripts/deck_data.py</code> 逐张转录后统计</sub></td>
+<td width="50%"><img src="charts/fig2_keycard_prob.png" alt="图2 关键牌概率与期望"><br><sub><b>图 2</b>　起手 4 张无【闪】51.85%，同时 72.77% 有【杀】—— 这两条一起决定了"杀多闪少"的观感</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="charts/fig3_output_curve.png" alt="图3 手牌输出期望曲线"><br><sub><b>图 3</b>　手牌 4 张→12 张的边际递减：第 1 张 +27.50pp，第 12 张只剩 +0.75pp</sub></td>
+<td width="50%"><img src="charts/fig4_feedback_loop.png" alt="图4 反馈循环图"><br><sub><b>图 4</b>　三条刹车（闪的供给 / 距离 / 手牌上限）如何互相咬住</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="charts/fig5_general_axes.png" alt="图5 武将强度四维框架"><br><sub><b>图 5</b>　武将技能的<b>动作编码示意</b> —— 等权求和是简化假设，只有前 2 名对权重稳定，<b>不能当强度排名</b></sub></td>
+<td width="50%"><img src="charts/fig6_balance_matrix.png" alt="图6 平衡方案对照图"><br><sub><b>图 6</b>　三个改动实验的代价对照：A-闪 43.20%、B 不值得改、C 崩在防御供给</sub></td>
+</tr>
+</table>
+
 ---
 
 ## 二、文件地图
@@ -48,7 +66,13 @@ scripts/
   export_xlsx.py             导出 xlsx
 
 data/                       5 个 JSON（脚本产物，删掉可重建）
-charts/                     6 张图（300 dpi，中文正常）
+charts/                     6 张图（300 dpi）
+  fig1_deck_structure.png    牌堆结构树状图
+  fig2_keycard_prob.png      关键牌概率与期望
+  fig3_output_curve.png      手牌输出期望曲线
+  fig4_feedback_loop.png     反馈循环图
+  fig5_general_axes.png      武将强度四维框架（机制示意，非排名）
+  fig6_balance_matrix.png    平衡方案对照图
 ```
 
 ---
@@ -76,7 +100,7 @@ python scripts/export_xlsx.py          # → 三国杀数值模型_可下载版.
 2. **起手 4 张**为民间规则整理／社区共识（官方规则集只写"分发起始手牌"，未写张数）。
 3. **单卡期望收益**使用作者自建参数模型，唯一自由参数 k ＝ 1 点体力折算的牌数，全部结论以 k ＝ 1／1.5／2 三档给出——**它不是官方数值**。
 4. 所有"期望输出／对局时长"都是**裸模型**：不含技能、装备、治疗与团队配合，用途是**比较改动方向**，不是预测真实胜率。
-5. **官方不公开武将胜率**，因此本仓库对武将强度只做机制层论证（动作数量与维度覆盖），**不做强度排名**。`charts/fig5_武将强度四维框架.png` 是"技能动作编码示意图"：等权求和是简化假设，权重敏感性检查显示只有前 2 名稳定（第 3~5 名随权重变化），**不能当强度排名使用**。
+5. **官方不公开武将胜率**，因此本仓库对武将强度只做机制层论证（动作数量与维度覆盖），**不做强度排名**。`charts/fig5_general_axes.png` 是"技能动作编码示意图"：等权求和是简化假设，权重敏感性检查显示只有前 2 名稳定（第 3~5 名随权重变化），**不能当强度排名使用**。
 
 ---
 

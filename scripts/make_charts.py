@@ -132,7 +132,7 @@ def fig1():
             ha="center", va="center", fontsize=8, color=C["grey"])
     ax.text(1, 106.5, "图1  三国杀身份局牌堆结构（标准版108＋军争篇52＝160张）",
             ha="left", va="center", fontsize=13.5, fontweight="bold", color=C["ink"])
-    save(fig, "fig1_牌堆结构树状图.png")
+    save(fig, "fig1_deck_structure.png")
 
 
 # ==========================================================================
@@ -216,7 +216,7 @@ def fig2():
     ax2.text(0.5, -0.09,
              "口径：概率为超几何精确值（scripts/calc_probability.py）；期望收益为作者显式假设的参数模型，非官方数值。",
              ha="center", va="top", fontsize=8.2, color=C["grey"], transform=ax2.transAxes)
-    save(fig, "fig2_关键牌概率与期望.png")
+    save(fig, "fig2_keycard_prob.png")
 
 
 # ==========================================================================
@@ -311,7 +311,7 @@ def fig3():
              "「溢出率」= 抽到却因次数上限用不掉的【杀】占抽到【杀】的比例。",
              fontsize=8.2, color=C["grey"], ha="left")
     fig.tight_layout()
-    save(fig, "fig3_手牌输出期望曲线.png")
+    save(fig, "fig3_output_curve.png")
 
 
 # ==========================================================================
@@ -395,7 +395,7 @@ def fig4():
             "循环结构由作者依据官方规则集3.0（回合阶段／回合流程／死亡奖惩）绘制；"
             "「起手48.15%」「1:1.83」为 scripts/calc_probability.py 的计算结果。",
             ha="center", va="center", fontsize=8.4, color=C["grey"])
-    save(fig, "fig4_反馈循环图.png")
+    save(fig, "fig4_feedback_loop.png")
 
 
 # ==========================================================================
@@ -482,7 +482,7 @@ def fig5():
              "由 scripts/general_matrix.py 生成。用途：给「强度膨胀」一个可量化的观察角度——"
              "老武将是 1~2 个动作、单维度；新武将是 3 个以上动作、跨 3~4 个维度。",
              fontsize=8.6, color=C["grey"], ha="center")
-    save(fig, "fig5_武将强度四维框架.png")
+    save(fig, "fig5_general_axes.png")
 
 
 if __name__ == "__main__":
